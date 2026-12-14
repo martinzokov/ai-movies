@@ -1,0 +1,4 @@
+interface:
+  display_name: "Film Campaign"
+  short_description: "Build an occasion-specific movie campaign"
+  default_prompt: "Use $film-campaign to build an occasion-specific movie campaign for this movie project."

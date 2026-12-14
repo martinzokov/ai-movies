@@ -1,0 +1,4 @@
+interface:
+  display_name: "Film Payments"
+  short_description: "Check quotes and test payment transitions"
+  default_prompt: "Use $film-payments to check quotes and test payment transitions for this movie project."

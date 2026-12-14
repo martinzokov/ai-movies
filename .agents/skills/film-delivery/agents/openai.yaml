@@ -1,0 +1,4 @@
+interface:
+  display_name: "Film Delivery"
+  short_description: "Render and verify private movie deliveries"
+  default_prompt: "Use $film-delivery to render and verify private movie deliveries for this movie project."

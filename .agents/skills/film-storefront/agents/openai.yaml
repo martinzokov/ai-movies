@@ -1,0 +1,4 @@
+interface:
+  display_name: "Film Storefront"
+  short_description: "Adapt the gift site and branching questionnaire"
+  default_prompt: "Use $film-storefront to adapt the gift site and branching questionnaire for this movie project."

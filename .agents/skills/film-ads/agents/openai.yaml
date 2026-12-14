@@ -1,0 +1,4 @@
+interface:
+  display_name: "Film Ads"
+  short_description: "Generate ad drafts and matching deep links"
+  default_prompt: "Use $film-ads to generate ad drafts and matching deep links for this movie project."

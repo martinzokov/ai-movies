@@ -1,0 +1,34 @@
+{
+  "brand": "Lantern Films",
+  "occasion": "Birthday",
+  "title": "Their birthday,",
+  "ending": "on the big screen.",
+  "intro": "Give them a short film about the moments you still talk about. Start with a name, a memory and a little imagination.",
+  "sky": ["#21234b", "#a55e83", "#ffc489"],
+  "accent": "#a53d32",
+  "prompt": "Which birthday memory should make the cut?",
+  "sample": [
+    "Mina & Theo",
+    "The cake leaned to the left. We laughed until the candles went out.",
+    "Here’s to another trip around the sun."
+  ],
+  "deadline": null,
+  "delivery": null,
+  "locale": "en-US",
+  "currency": "USD",
+  "tiers": [
+    ["Short", 90, 4990],
+    ["Classic", 120, 5990],
+    ["Feature", 180, 6990]
+  ],
+  "extraCast": 490,
+  "book": 1490,
+  "letter": 990,
+  "music": 1290,
+  "bundle": 2190,
+  "angles": {
+    "partner": "Remember our first birthday together?",
+    "child": "That little bear deserves a starring role.",
+    "friend": "One more candle. One more story only you two know."
+  }
+}

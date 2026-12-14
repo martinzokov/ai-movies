@@ -1,0 +1,9 @@
+node_modules/
+.studio/
+.env*
+.DS_Store
+
+# Local packaging and session reports
+/Lantern-Starter.zip
+/docs/status.html
+/docs/status.json
