@@ -26,6 +26,32 @@
   "letter": 990,
   "music": 1290,
   "bundle": 2190,
+  "creative": {
+    "scene": {
+      "hook": "A birthday quest for two",
+      "line": "Your child leads. Bear comes too."
+    },
+    "memory": {
+      "hook": "The cake nearly fell.",
+      "line": "Best birthday story ever."
+    },
+    "label": {
+      "hook": "Birthday love, gift wrapped",
+      "line": "One date. Two names. A story you share."
+    },
+    "contrast": {
+      "hook": "The birthday dash",
+      "line": "Their very own birthday premiere"
+    },
+    "reaction": {
+      "hook": "They recognise the birthday story.",
+      "line": "Bring the whole family into the film"
+    },
+    "name": {
+      "hook": "Whose birthday is it?",
+      "line": "Give them a place in the opening titles"
+    }
+  },
   "angles": {
     "partner": "Remember our first birthday together?",
     "child": "That little bear deserves a starring role.",

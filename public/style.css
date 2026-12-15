@@ -348,3 +348,98 @@ dialog::backdrop {
     gap: 14px;
   }
 }
+
+.role {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 9px 16px;
+  gap: 16px;
+  font-weight: 600;
+}
+.role img,
+.thumb {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.role span,
+.receipt b,
+.ticket strong {
+  margin-left: auto;
+  float: right;
+}
+.thumb {
+  width: 132px;
+  height: 132px;
+  margin: 14px auto;
+}
+.cast {
+  display: flex;
+  flex-wrap: wrap;
+}
+.book,
+.ticket,
+.receipt {
+  padding: 22px;
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.ticket {
+  background: linear-gradient(90deg, #faebd8 0 12px, #fffdf7 12px);
+  border: 1px dashed #a89a87;
+  padding-left: 30px;
+}
+.ticket small {
+  display: block;
+  margin-top: 6px;
+}
+.ticket strong {
+  color: var(--accent);
+}
+.book img {
+  aspect-ratio: 2.8;
+  object-fit: cover;
+}
+.book p,
+.excerpt > p {
+  font:
+    22px/1.45 Georgia,
+    serif;
+}
+.sticky {
+  position: sticky;
+  bottom: 0;
+  padding: 10px 0;
+  background: var(--paper);
+  z-index: 1;
+}
+.sticky button,
+audio {
+  width: 100%;
+}
+#notice:not(:empty) {
+  z-index: 3;
+  bottom: 96px;
+}
+.panel section:not(.hero) {
+  padding: 24px 0;
+}
+.panel h2:focus {
+  outline: none;
+}
+.panel li {
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.panel select {
+  display: block;
+  min-width: 180px;
+}
+.prompts button {
+  padding: 6px 10px;
+  font-size: 14px;
+}

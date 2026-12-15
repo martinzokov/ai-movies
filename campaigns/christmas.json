@@ -26,6 +26,31 @@
   "letter": 990,
   "music": 1290,
   "bundle": 2190,
+  "creative": {
+    "scene": {
+      "hook": "Who saved Christmas?",
+      "line": "Your child and a very small bear",
+      "primary": "Even the oldest teddy can have a Christmas adventure. Pick a world and give your child the starring role."
+    },
+    "memory": {
+      "hook": "The Christmas cake incident",
+      "line": "Some traditions only happen once.",
+      "primary": "Remember the year dessert nearly landed on the floor? Turn a Christmas story into a film for the friend who was there."
+    },
+    "label": {
+      "hook": "A little Christmas recipe",
+      "line": "Two names. One winter journey. A warm ending."
+    },
+    "reaction": {
+      "hook": "Then they spot the family tradition.",
+      "line": "A Christmas premiere at home",
+      "primary": "Pick the story that comes up every Christmas. Make a short family film and check the script before it’s made."
+    },
+    "name": {
+      "hook": "Who’s in your Christmas film?",
+      "line": "From two names to a festive poster"
+    }
+  },
   "angles": {
     "partner": "Wrap up your very first winter together.",
     "child": "The teddy under the tree is going on an adventure.",

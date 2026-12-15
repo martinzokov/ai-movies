@@ -1,0 +1,70 @@
+[
+  {
+    "key": "scene",
+    "role": "child",
+    "art": "bear",
+    "hook": "One small bear. One big adventure.",
+    "line": "{occasion} • A story starring your child",
+    "primary": "The bear goes everywhere. Give it a part in the film, too. Choose their world and add the detail only your family knows.",
+    "headline": "A starring role for your child",
+    "intent": "Use a familiar toy to make the offer concrete",
+    "brief": "Child at eye level, holding a worn toy. Both look towards the same warm light. Clear faces and room above the subjects."
+  },
+  {
+    "key": "memory",
+    "role": "friend",
+    "art": "cake",
+    "hook": "The cake nearly fell.",
+    "line": "You still laugh about it.",
+    "primary": "The best stories rarely go to plan. Turn your favourite mishap into a short film for a friend.",
+    "headline": "Your {occasion} gift on screen",
+    "intent": "Recall a specific moment before introducing the format",
+    "brief": "Two friends laughing at a crooked cake. Let the prop explain the joke. Tight warm kitchen scene with clear silhouettes."
+  },
+  {
+    "key": "label",
+    "role": "partner",
+    "art": "ticket",
+    "hook": "Recipe for a love story",
+    "line": "One meeting. Two names. A detail only you remember.",
+    "primary": "That ticket, the wrong train, the long way home. Choose the moment that started it all for your {occasion} film.",
+    "headline": "Your story, gift wrapped",
+    "intent": "Explain personalisation through a familiar object",
+    "brief": "A couple looking at a glowing ticket on a train. Reserve a matte border and a label area below the image."
+  },
+  {
+    "key": "contrast",
+    "role": "partner",
+    "art": "rush",
+    "second": "reveal",
+    "hook": "The last-minute scramble",
+    "line": "The night you planned ahead",
+    "primary": "Imagine settling in to watch a film about the two of you. Start your {occasion} gift with a name and a memory.",
+    "headline": "Plan a night that’s yours",
+    "intent": "Make the gift outcome easy to picture",
+    "brief": "Two stacked scenes with the same lead. Cool hurried street above, warm quiet sofa and a tablet below. Keep each panel readable alone."
+  },
+  {
+    "key": "reaction",
+    "role": "family",
+    "art": "reaction",
+    "hook": "Then they recognise the story.",
+    "line": "Your family on screen",
+    "primary": "Start with a family saying or a place you all remember. Put it in a short film and check the script before it’s made.",
+    "headline": "Give them a family premiere",
+    "intent": "Invite the buyer to picture the viewing moment",
+    "brief": "Fictional older adults looking just off camera in a softly lit home. Stage the moment clearly as an illustration, with no testimonial."
+  },
+  {
+    "key": "name",
+    "role": "partner",
+    "art": "reveal",
+    "hook": "Who’s in your film?",
+    "example": "Ari & Jo",
+    "line": "Two names in the opening titles",
+    "primary": "Try your names on a poster first. Then build your {occasion} film from your favourite memories together.",
+    "headline": "See your names in the title",
+    "intent": "Demonstrate a small input producing a personal result",
+    "brief": "Poster proof with a typeset cast credit and two people watching a screen. Keep names fictional and avoid fake interactive controls."
+  }
+]

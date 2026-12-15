@@ -14,6 +14,7 @@ const c = {
   ending: "in motion.",
   intro: "Give someone a film made from the memories you share.",
   prompt: "Which moment belongs in this story?",
+  creative: {},
   deadline: null,
   delivery: null,
   sample: [

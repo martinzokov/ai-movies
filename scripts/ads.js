@@ -95,7 +95,7 @@ writeFileSync(
   "ads/index.html",
   `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Creative library</title>
 <style>body{background:#fffbf2;color:#25233d;font:16px/1.55 system-ui;margin:5vw}h1{font:48px Georgia}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:32px}img{width:100%;border-radius:10px}article{padding:16px;background:white;border:1px solid #e7dfd4;border-radius:16px}a{color:#982f25}small{display:block;margin:12px 0;text-transform:uppercase;letter-spacing:1px}nav{margin:20px 0}nav a{margin-right:22px}</style>
-<h1>Creative library</h1><p>${rows.length - 1} drafts · Original illustrations · No ads running from this kit</p>
+<h1>Creative library</h1><p><a href="formats/index.html">Open the new creative studio · 6 layouts in two sizes →</a></p><p>${rows.length - 1} drafts · Original illustrations · No ads running from this kit</p>
 <nav><a href="creative.csv">Copy and links ↓</a>${Object.keys(catalog())
     .map((k) => '<a href="#' + k + '">' + esc(k) + "</a>")
     .join("")}</nav>

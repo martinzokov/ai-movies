@@ -7,6 +7,12 @@ export function catalog() {
     entries.map((n) => {
       const c = JSON.parse(readFileSync(new URL(n, import.meta.url)));
       if (
+        (c.reminderHours !== undefined &&
+          (!Array.isArray(c.reminderHours) ||
+            c.reminderHours.length > 3 ||
+            !c.reminderHours.every(
+              (h, j, a) => Number.isFinite(h) && h > 0 && (!j || h > a[j - 1]),
+            ))) ||
         !c.title ||
         !c.ending ||
         !c.occasion ||

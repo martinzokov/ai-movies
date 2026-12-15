@@ -26,6 +26,26 @@
   "letter": 990,
   "music": 1290,
   "bundle": 2190,
+  "creative": {
+    "scene": {
+      "hook": "The day Bear joined the family",
+      "line": "Celebrate another year together",
+      "primary": "Remember the day that small bear came home? Mark the anniversary with a film starring your child and their favourite toy.",
+      "headline": "Turn a family milestone into a film"
+    },
+    "memory": {
+      "hook": "One year since the cake nearly fell.",
+      "line": "Happy friendship anniversary."
+    },
+    "name": {
+      "hook": "Another year. Still you two.",
+      "line": "Your names on an anniversary poster"
+    },
+    "contrast": {
+      "hook": "Remembering at the last minute",
+      "line": "Rewatching your first date together"
+    }
+  },
   "angles": {
     "partner": "Two train tickets. One first date. Remember?",
     "friend": "Their love story, through your eyes.",

@@ -7,7 +7,13 @@ import { pathToFileURL } from "node:url";
 import Stripe from "stripe";
 import sharp from "sharp";
 import { catalog } from "./campaigns/index.js";
-import { roles, price, money } from "./public/model.js";
+import {
+  roles,
+  price,
+  money,
+  storyScript,
+  detailKeys,
+} from "./public/model.js";
 import { frame, scene } from "./art.js";
 import { render } from "./render.js";
 const token = () => randomBytes(24).toString("hex");
@@ -237,7 +243,24 @@ export function studio({
         check(false, "Unreadable image");
       }
     }
-    o.script = draft(o);
+    if (b.details) {
+      o.details = Object.fromEntries(
+        detailKeys
+          .filter((k) => b.details[k])
+          .map((k) => [k, field(b.details[k], 60)]),
+      );
+      o.details.noPhoto = o.photos.length === 0;
+    }
+    if (b.selection) {
+      try {
+        price(c, o, b.selection.tier, b.selection.extras);
+      } catch {
+        check(false, "Invalid selection");
+      }
+      o.selection = { tier: b.selection.tier, extras: b.selection.extras };
+    }
+    o.reminders = b.reminders === true;
+    o.script = o.details ? storyScript(o) : draft(o);
     mail(o, "Your poster is ready", "Return to your free preview at");
     save(o);
     res.json({ owner: o.owner });
@@ -253,6 +276,18 @@ export function studio({
           409,
         );
     switch (req.params.action) {
+      case "selection":
+        requireState("preview");
+        try {
+          price(o.config, o, b.tier, b.extras);
+        } catch {
+          check(false, "Invalid selection");
+        }
+        o.selection = { tier: b.tier, extras: b.extras };
+        break;
+      case "unsubscribe":
+        o.reminders = false;
+        break;
       case "checkout": {
         requireState("preview");
         check(
@@ -394,18 +429,17 @@ export function studio({
     );
     res.sendFile(resolve(dir, o.id, name), { dotfiles: "allow" });
   });
+  app.use("/examples", express.static("creative/art"));
   app.use("/ads", express.static("ads"));
   app.use(express.static("public"));
   app.use((err, req, res, next) => {
     if (res.headersSent) return next(err);
-    res
-      .status(err.status || 500)
-      .json({
-        message:
-          err.status && err.type === undefined
-            ? err.message
-            : "Could not process request",
-      });
+    res.status(err.status || 500).json({
+      message:
+        err.status && err.type === undefined
+          ? err.message
+          : "Could not process request",
+    });
   });
   for (const o of all())
     if (o.state === "rendering") {
@@ -416,6 +450,37 @@ export function studio({
   async function work() {
     if (busy) return;
     const jobs = all();
+    for (const o of jobs) {
+      if (o.state !== "preview" || !o.reminders) continue;
+      const now = Date.now(),
+        age = now - o.permissionAt,
+        cut = Date.parse(o.config.deadline);
+      if (cut <= now) continue;
+      const schedule = o.config.reminderHours || [2, 24, 72];
+      if (cut - now <= 86400000) {
+        if (o.lastCall) continue;
+        o.lastCall = true;
+        mail(
+          o,
+          "Order window closing",
+          "Check delivery timing and review your saved poster. You can stop reminders on the order page.",
+        );
+      } else {
+        const due = schedule.filter((h) => age >= h * 3600000).length;
+        if (due <= (o.nudges || 0)) continue;
+        o.nudges = due;
+        mail(
+          o,
+          [
+            "Keep your poster handy",
+            "Revisit the opening scene",
+            "One last look at your story",
+          ][due - 1],
+          "Your preview is saved. No payment has been taken. Stop reminders on the order page.",
+        );
+      }
+      save(o);
+    }
     for (const o of jobs)
       if (
         o.state === "review" &&

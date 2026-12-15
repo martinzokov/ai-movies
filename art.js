@@ -1,3 +1,4 @@
+import { avatar } from "./public/model.js";
 import sharp from "sharp";
 export const esc = (s) =>
   String(s)
@@ -72,13 +73,16 @@ export function label(rows, y, size, x = 600, color = "white") {
 export async function frame(order, caption, i = 0, poster = false) {
   const rows = lines(caption, poster ? 24 : 32);
   const size = Math.min(poster ? 46 : 34, Math.floor(185 / rows.length));
-  const photos = order.photos || [];
+  const photos =
+    order.details?.noPhoto && !order.photos?.length
+      ? [Buffer.from(avatar(order.details)).toString("base64")]
+      : order.photos || [];
   const layer = scene(order.config, i, order.role).replace(
     "</svg>",
     `<rect y="0" width="1200" height="750" fill="#0e122b" opacity="${poster ? 0.22 : 0.55}"/>
  <rect x="0" y="415" width="1200" height="335" fill="#10152e" opacity=".74"/>
  ${label(rows, 566 - (rows.length - 1) * size * 0.62, size)}
- ${label([order.config.occasion.toUpperCase() + "    /    " + (poster ? order.config.brand : "CHAPTER " + i)], 706, 19, 600, "#ffda92")}</svg>`,
+ ${label([(order.details?.occasion || order.config.occasion).toUpperCase() + "    /    " + (poster ? order.config.brand : "CHAPTER " + i)], 706, 19, 600, "#ffda92")}</svg>`,
   );
   return sharp(Buffer.from(layer))
     .composite(

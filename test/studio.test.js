@@ -193,3 +193,52 @@ test("Stripe test adapter checks signature, session, amount, paid status and rep
   assert.equal(paid.state, "review");
   assert.equal(paid.mail.length, 3);
 });
+
+test("Recovery is opt-in, capped, idempotent and stops at unsubscribe or purchase", async (t) => {
+  const start = Date.now();
+  t.mock.timers.enable({ apis: ["Date"], now: start });
+  const { preview, work } = setup(t);
+  const allowed = await preview({ reminders: true }),
+    silent = await preview(),
+    stopped = await preview({ reminders: true }),
+    paid = await preview({ reminders: true });
+  await stopped.post("unsubscribe");
+  await paid.post("checkout", { tier: 0, extras: [], result: "success" });
+  for (const h of [1, 2, 2, 24, 72, 100]) {
+    t.mock.timers.setTime(start + h * 3600000);
+    await work();
+  }
+  assert.equal((await allowed.get()).mail.length, 4);
+  assert.equal((await silent.get()).mail.length, 1);
+  assert.equal((await stopped.get()).mail.length, 1);
+  assert.equal((await paid.get()).nudges, undefined);
+});
+test("Branch details produce a named preview with an illustrated fallback and a validated starting quote", async (t) => {
+  const { api, preview } = setup(t);
+  const details = {
+    world: "Moon",
+    favourite: "Rocket ships",
+    strength: "Curiosity",
+    sidekick: "Pip",
+    feeling: "Loved",
+    hair: "3",
+    skin: "2",
+    glasses: "yes",
+  };
+  const p = await preview({
+    details,
+    selection: { tier: 2, extras: ["book", "music"] },
+  });
+  const order = await p.get();
+  assert.match(order.script, /Pip/);
+  assert.match(order.script, /Rocket ships/);
+  assert.equal(order.selection.tier, 2);
+  await api
+    .get("/media/" + p.owner + "/poster.png")
+    .expect(200)
+    .expect("Content-Type", /png/);
+  await api
+    .post("/preview")
+    .send({ ...example, details, selection: { tier: 0, extras: ["letter"] } })
+    .expect(400);
+});

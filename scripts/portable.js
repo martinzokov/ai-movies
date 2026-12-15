@@ -30,9 +30,8 @@ function standalone() {
         mode: "demo",
         state: "preview",
         id: "sample",
-        script: [b.names.join(" & "), ...b.answers, b.memory, b.note].join(
-          "\n",
-        ),
+        script: storyScript(b),
+        photos: b.photos.length ? b.photos : [picture(b)],
         mail: [
           {
             subject: "Your poster is ready",
@@ -46,6 +45,7 @@ function standalone() {
       throw Error(
         "This offline preview lasts for one visit. Click the brand to restart.",
       );
+    if (path.endsWith("/selection")) draft.selection = b;
     if (path.endsWith("/checkout")) {
       if (b.result !== "success")
         return {
@@ -82,6 +82,7 @@ function standalone() {
         });
       }
     }
+    if (path.endsWith("/unsubscribe")) draft.reminders = false;
     if (path.endsWith("/refund")) draft.state = "refunded";
     return { ...draft };
   };
@@ -114,6 +115,13 @@ function standalone() {
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(content);
   }
 }
+const illustrations = Object.fromEntries(
+  ["bear", "cake", "ticket", "reaction", "reveal"].map((k) => [
+    k,
+    "data:image/jpeg;base64," +
+      readFileSync("creative/art/" + k + ".jpg").toString("base64"),
+  ]),
+);
 const model = read("public/model.js").replaceAll("export ", "");
 const adapter = standalone
   .toString()
@@ -126,6 +134,14 @@ const app = read("public/app.js")
   .replace(/const api = async[\s\S]*?\n};/, () => adapter)
   .replaceAll('"/?c="', '"?c="')
   .replace(/const asset = .*?;/, "const asset = i=>data[slug].art[i];")
+  .replace(
+    /const artFor\s*=[\s\S]*?;/,
+    () =>
+      "const artFor=role=>(" +
+      JSON.stringify(illustrations) +
+      ")[roleImages[role]||'reveal'];",
+  )
+  .replace("`/samples/${slug}.mp4`", "data[slug].video")
   .replace("/samples/${slug}.mp4", "${data[slug].video}")
   .replace("/media/${owner}/poster.png", "${offlinePoster(o)}")
   .replace("${base}poster.png", "${offlinePoster(o)}")

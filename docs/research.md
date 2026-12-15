@@ -1,5 +1,7 @@
 # Personalised film funnel · 14 December 2026
 
+**Follow-up on 15 December** · [Two journeys through the payment boundary](walkthrough.md) and [additional visual and copy analysis](ads.md).
+
 Evidence labels apply to this snapshot. Pricing, deadlines and ad availability can change. The example studio is an independent implementation. No customer assets, endorsements, discounts or performance claims were imported.
 
 ## Observed on public pages
@@ -13,7 +15,7 @@ Evidence labels apply to this snapshot. Pricing, deadlines and ad availability c
 
 I followed the English partner path through [occasion](https://www.ourchristmasmovie.com/fragen/anlass) → anniversary → time together → meeting context → through friends → specific venue → dinner → relationship origin. The detail question kept the same step number while percent advanced. Single selections moved automatically and some steps offered custom text. German child options included Christmas, birthday, pride and spontaneous gifting. The age bands included adult children. The six-to-seven path offered a castle, pirates, forest or space. The two sites support alternate occasions inside seasonal branding.
 
-I stopped during the questions. I did not submit contact information or photos to the reference, enter its checkout, order, or see private screens. The remaining question order, rendering stack, payment UI, reminder cadence and link mechanics are unverified.
+The initial visit ended during the questions. The [follow-up audit](walkthrough.md) covers the rest of two paths with fictional data. Payment, actual email delivery, production and fulfilment remain untested on both sites.
 
 ## Advertised terms and behaviour, not a test purchase
 

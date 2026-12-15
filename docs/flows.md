@@ -1,28 +1,38 @@
 # Buyer, operator and recipient journeys
 
-The reference evidence lives in [research](research.md). The following screens and state transitions are our design assumptions. The local studio deliberately compresses fulfilment and uses synthetic media. All personal data should be fictional.
+The reference evidence lives in [research](research.md) and [two observed paths](walkthrough.md). The following screens and state transitions are our design assumptions. The local studio deliberately compresses fulfilment and uses synthetic media. All personal data should be fictional.
 
 ## Screen contract
 
 | Entry and intent | What the buyer does | Response, validation and recovery |
 |---|---|---|
 | Home at /?c=birthday | Inspect the example, process, pricing and FAQ, switch campaign or start. | Twelve-second sample plays with music. A saved order on this browser exposes a return link for that occasion. |
-| Ad at /?c=christmas&for=child#make | See a question about their child. | An eligible role skips step one. Back changes recipient. Unknown campaign falls back to birthday and unknown role to the picker. Only a short creative ID is saved at preview. |
-| 1 Recipient | Select partner, child, friend, family or other. | Changing roles resets the three branch answers. A deep link can start at step 2. Occasion comes from the campaign. |
-| 2–4 Partner | Time together → first meeting → detail they noticed. | Pick a suggestion to advance or write a custom answer. Each answer is required and limited to 70 characters. |
-| 2–4 Child | Age band → world → companion. | Adult buyer supplies a story. No date of birth requested. Music download replaces the adult letter. |
-| 2–4 Other roles | Connection → location → memorable trait. | Same three fields map into the common story format. |
-| 5 Cast | Enter 1–4 names, up to 20 characters each. | First two included. Additional names increase the quote. Remove to reverse. |
-| 6 Story | Give one visual memory and a dedication. | 110 and 90 characters respectively. Both appear in the proposed script. |
-| 7 Photos and rights | Optionally select one JPEG, PNG or WebP per star. Confirm adult authority and relevant permissions. | Client limits 2 MB each. Server decodes, resizes and re-encodes to 180 px. Invalid input returns to editing. Unsubmitted file selections can be lost on Back. |
-| 8 Contact | Enter fictional email for a simulated inbox. | POST /preview creates a private order URL, poster and inbox entry. Before this point a refresh loses progress. The preview URL is saved in this browser. |
-| Offer | Inspect poster, choose duration and eligible extras. | Both extras trigger a bundle, never a second charge. Changing answers in the same session creates a fresh preview. Quote uses a snapshot of the campaign. |
+| Ad at /?c=christmas&for=child#make | Start with occasion for a child. | Valid roles skip the picker. Back can change recipient. Unknown campaigns fall back to birthday and unknown roles to the picker. The preview records the creative ID. |
+| Recipient and occasion | Select partner, child, friend, family or other. Choose an occasion or write one. | Changing roles resets dependent fields. The campaign sets prices, visual theme and cutoff even if the story celebrates a different occasion. Progress counts the current branch. |
+| Partner | Years → meeting → where → spark → turning point → funny event → detail → ritual → setting → ending. | Meeting through friends suggests dinner. Online suggests a message. Skipping the funny event removes its follow-up. A changed parent answer clears the dependent answer. |
+| Child | Age band → world → interest → favourite → strength → moment → feeling → companion. | Animals opens choices such as dinosaurs. Courage asks for a specific moment. The adult can supply their own answer. No exact birth date needed. |
+| Other roles | Connection → place → shared detail → feeling. | Use a suggestion or write a detail. Custom choices allow up to 50 characters. |
+| Portraits | Select a JPEG, PNG or WebP for the lead and optionally a second for a partner story. Preview, replace or remove. | Maximum 2 MB each. Rights confirmation required. The server decodes and re-encodes at 180 px. Skip for a stand-in avatar. |
+| Names and appearance | First names up to 20 characters each. Without a photo, confirm authority here and pick skin, hair and glasses. | The avatar changes immediately. It is a simple illustration. Uploaded photos stay portraits. |
+| Additional cast | Child path names the companion or uses its type. Other paths allow extra people and an optional pet. | The pet opens an appearance field. Up to four people total. First two included, then a per-person charge. Pet and story companion are separate details. |
+| Writing | Choose tone, use prompt chips, add memory and dedication or ask for a surprise. | The final feeling informs the ending. Names, settings and specific answers reappear in the opening and chapters. |
+| Samples | Child can hear a score excerpt and add or decline the MP3. Both paths take pronunciation notes and show the character explanation. Child gets a paged book sample with an explicit choice. | No narration in this renderer. The book is based on the story cards. Early selections are editable in the offer. |
+| Email ticket | Use fictional email. Choose whether to have reminders in the demo inbox. | No outbound messages. The personal ticket explains the free preview. |
+| Length tickets | Choose the longest tier with both extras or a standard running time. | Standard tickets preserve the earlier choices. POST /preview creates a private order link, opening, poster and local inbox item. |
+| Offer | Child sees order choices first. Others see the story first. Inspect chapters and change runtime, extras or bundle. | PDF plus child score or adult letter automatically gets bundle pricing. Review the cast surcharge and savings before checkout. Editing answers makes a fresh preview. |
+| Return visit | Opt in to tab storage at the start. Resume or discard a draft after reload. | Drafts omit photos, email and permission. Reselect photos or reconfirm authority. After preview the full app remembers an owner link per campaign on that browser. |
 | Checkout | Test a decline, cancellation or success. | Demo decline and cancel leave the preview intact. A successful test payment creates one receipt and one script email in the local inbox. |
 | Review | Edit 2–10 scenes of 120 characters or fewer each. Supply letter if purchased. Save or approve. | Approval starts one render. No automatic approval. Demo review is immediate and the worker adds one reminder after 12 hours if still waiting. |
 | Production | Watch status or return by link. | A single local worker generates title, scenes, closing text and score. Restart requeues interrupted rendering. On failure the buyer can retry without repaying. |
 | Buyer library | Play or save MP4, poster and paid files. Copy separate surprise link. | Book includes one page per card. MP3 contains the instrumental score. Closing letter is embedded in the video. Replacing a gift URL revokes the old one. |
 | Recipient | Open #gift/… from the buyer and press play. | Bearer access to the title and movie only. No email, checkout, order controls or separate extras. A viewer can save the video. Local links require this computer. |
 | Support | Simulate full refund during review, rendering or after delivery. | Refund invalidates hosted media and gift access and creates a notice. Files remain on local disk. No reversal of already downloaded copies. |
+
+## Recovery settings
+
+The local worker checks opted-in preview orders. Set `reminderHours` in the campaign JSON to zero to three increasing positive hour offsets. The default is `[2, 24, 72]`. An empty array disables regular reminders. During the final 24 hours before a configured deadline, one cutoff notice replaces regular nudges. After downtime only the latest due notice is generated. Unsubscribe, leaving preview or a passed cutoff suppresses further acquisition nudges. The separate review reminder serves a simulated order.
+
+These timings are design assumptions. The offline HTML supports a tab draft where browser storage works. It has no worker and loses order state on reload. Use the local server for persistent preview links, reminder checks and personalised media.
 
 ## State machine and money
 

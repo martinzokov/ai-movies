@@ -9,7 +9,7 @@
   "scripts": {
     "start": "node server.js",
     "test": "node --test",
-    "ads": "node scripts/ads.js",
+    "ads": "node scripts/ads.js && node scripts/formats.js",
     "new": "node scripts/new.js",
     "samples": "node scripts/samples.js",
     "build": "npm run samples && npm run ads && npm run preview",
